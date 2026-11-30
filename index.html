@@ -864,6 +864,15 @@ displayPopularProducts();
 displayPromotions();
 displayCart();
 
+setTimeout(async function(){
+  try{
+    await loadProductsFromSupabase();
+    displayCart();
+  }catch(error){
+    console.error("Chargement catalogue :",error);
+  }
+},1000);
+
 async function recordStockMovement(name,type,quantity){
 let history=JSON.parse(localStorage.getItem("gxivoire_history")||"[]");
 
