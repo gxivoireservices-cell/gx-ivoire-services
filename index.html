@@ -1794,13 +1794,8 @@ async function saveCatalogProduct(){
   document.getElementById("productImage").value="";
   document.getElementById("productDescription").value="";
 
-  await loadCatalogList();
-
+await loadCatalogList();
 await loadProductsFromSupabase();
-displayProducts();
-displayNewProducts();
-displayPopularProducts();
-displayPromotions();
 }
 
 async function editCatalogProduct(id){
