@@ -843,20 +843,33 @@ document.getElementById("cartTotal").innerHTML=
 "Total : "+formatPrice(total);
 }
 
-function orderWhatsApp(){
+
+async function orderWhatsApp(){
 
 if(cart.length===0){
 alert("Votre panier est vide.");
 return;
 }
- 
+
+try{
+
+await loadProductsFromSupabase();
+
 for(let item of cart){
+
 let p=productsData[item.index];
 
-if(p.stock!==undefined && p.stock!==null && item.quantity>p.stock){
-alert("Stock insuffisant pour : "+item.name);
+if(!p || p.stock===undefined || p.stock===null){
+alert("Stock indisponible pour : "+item.name);
 return;
 }
+
+if(Number(item.quantity)>Number(p.stock)){
+alert("Stock insuffisant pour : "+item.name+
+". Quantité disponible : "+p.stock);
+return;
+}
+
 }
 
 let message="Bonjour GX-IVOIRE SERVICES, je souhaite commander :\n\n";
@@ -874,7 +887,14 @@ message+="\n\nMerci de confirmer ma commande.";
 let url="https://wa.me/2250768693537?text="+encodeURIComponent(message);
 
 window.open(url,"_blank");
+
+}catch(error){
+console.error("Vérification du stock :",error);
+alert("Impossible de vérifier le stock. Veuillez réessayer.");
 }
+
+}
+ 
 
 displayProducts();
 displayNewProducts();
