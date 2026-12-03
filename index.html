@@ -1655,9 +1655,11 @@ document.getElementById("tableau-bord").style.display="block";
 document.getElementById("historique-stock").style.display="block";
 document.getElementById("validation-commandes").style.display="block";
 document.getElementById("registre-commandes").style.display="block";
- await loadStockFromSupabase();
- await loadOrdersFromSupabase();
- await loadStockHistoryFromSupabase();
+await loadProductsFromSupabase();
+renderValidationProducts();
+await loadStockFromSupabase();
+await loadOrdersFromSupabase();
+await loadStockHistoryFromSupabase();
 
 }
 
