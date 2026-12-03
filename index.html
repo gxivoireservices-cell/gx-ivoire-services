@@ -1570,7 +1570,6 @@ displayProducts();
 renderStock();
 }
 
-
 async function loadProductsFromSupabase(){
 
   const {data,error}=await supabaseClient
@@ -1589,18 +1588,29 @@ async function loadProductsFromSupabase(){
     alert("Aucun article trouvé dans le catalogue.");
     return;
   }
-  const previousStock=Object.fromEntries(
-  productsData.map(p=>[p.name,p.stock])
-);
 
-const newProducts=data.map(p=>({
+  const {data:stocks,error:stockError}=await supabaseClient
+    .from("gx_stock")
+    .select("nom_article,quantite");
+
+  if(stockError){
+    console.error("Erreur de chargement des stocks :",stockError);
+    alert("Erreur de chargement des stocks : "+stockError.message);
+    return;
+  }
+
+  const stockMap=Object.fromEntries(
+    (stocks || []).map(s=>[s.nom_article,Number(s.quantite)])
+  );
+
+  const newProducts=data.map(p=>({
     name:p.nom_article,
     price:Number(p.prix),
     oldPrice:p.ancien_prix===null?undefined:Number(p.ancien_prix),
     image:p.image_url||"",
     category:p.categorie||"Autres",
     description:p.description||"",
-    stock:previousStock[p.nom_article]
+    stock:stockMap[p.nom_article] ?? 0
   }));
 
   productsData.splice(0,productsData.length,...newProducts);
@@ -1609,8 +1619,8 @@ const newProducts=data.map(p=>({
   displayNewProducts();
   displayPopularProducts();
   displayPromotions();
-  
 }
+
 
  async function adminLogout(){
 
