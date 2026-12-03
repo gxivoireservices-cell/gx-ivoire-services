@@ -1541,6 +1541,7 @@ renderOrderHistory();
 updateSalesDashboard();
 }
  
+
 async function loadStockFromSupabase(){
 
 const {data,error}=await supabaseClient
@@ -1553,20 +1554,22 @@ console.error(error);
 return;
 }
 
-data.forEach(item=>{
-let p=products.find(x=>x.name===item.nom_article);
+(data || []).forEach(item=>{
+let p=productsData.find(x=>x.name===item.nom_article);
 
 if(p){
-p.stock=item.quantite;
+p.stock=Number(item.quantite);
 }
 });
 
 localStorage.setItem("gxivoire_stock",JSON.stringify(
-Object.fromEntries(products.map(p=>[p.name,p.stock]))
+Object.fromEntries(productsData.map(p=>[p.name,p.stock]))
 ));
 
+displayProducts();
 renderStock();
 }
+
 
 async function loadProductsFromSupabase(){
 
