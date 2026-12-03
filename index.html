@@ -1292,8 +1292,13 @@ return;
 }
  
 localStorage.setItem("gxivoire_stock",JSON.stringify(
-Object.fromEntries(products.map(p=>[p.name,p.stock]))
+Object.fromEntries(productsData.map(p=>[p.name,p.stock]))
 ));
+
+displayProducts();
+displayNewProducts();
+displayPopularProducts();
+displayPromotions();
 
 recordStockMovement(p.name,"Vente validée",q);
 
