@@ -1,0 +1,11 @@
+{
+  "name": "GX-IVOIRE SERVICES",
+  "short_name": "GX-IVOIRE",
+  "description": "Librairie, Papeterie, Bureautique et Immobilier",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#16803D"
+}
