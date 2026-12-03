@@ -738,33 +738,54 @@ button.classList.add("active");
 displayProducts();
 }
 
+
 function addToCart(index){
 
 let product=productsData[index];
-let found=cart.find(item=>item.index===index);
 
-if(product.stock !== undefined && product.stock <= 0){
+if(!product){
+alert("Article introuvable.");
+return;
+}
+
+let stock=Number(product.stock);
+
+if(product.stock===undefined || product.stock===null || !Number.isFinite(stock)){
+alert("Stock indisponible. Veuillez réessayer.");
+return;
+}
+
+if(stock<=0){
 alert("Désolé, cet article est en rupture de stock.");
 return;
 }
 
+let found=cart.find(item=>item.index===index);
+
 if(found){
-if(product.stock !== undefined && found.quantity >= product.stock){
+
+if(found.quantity>=stock){
 alert("La quantité disponible en stock est atteinte.");
 return;
 }
+
 found.quantity++;
+
 }else{
+
 cart.push({
 index:index,
 name:product.name,
 price:product.price,
 quantity:1
 });
+
 }
 
 displayCart();
- }
+
+}
+
 
 function changeQuantity(index,change){
 
