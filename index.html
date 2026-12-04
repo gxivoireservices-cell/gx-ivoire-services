@@ -2081,6 +2081,60 @@ if ("serviceWorker" in navigator) {
   });
 }
 </script>
+
+
+<style>
+body {
+  padding-bottom: 85px;
+}
+
+.menu-bas {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: white;
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 2px;
+  box-shadow: 0 -3px 12px rgba(0,0,0,0.12);
+  z-index: 9999;
+}
+
+.menu-bas a {
+  text-decoration: none;
+  color: #16803D;
+  font-size: 11px;
+  font-weight: bold;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.menu-bas span {
+  font-size: 21px;
+}
+</style>
+
+<div class="menu-bas">
+  <a href="#accueil">
+    <span>🏠</span>Accueil
+  </a>
+  <a href="#boutique">
+    <span>🛍️</span>Boutique
+  </a>
+  <a href="#panier">
+    <span>🛒</span>Panier
+  </a>
+  <a href="#services">
+    <span>🏢</span>Services
+  </a>
+  <a href="#contact">
+    <span>☎️</span>Contact
+  </a>
+</div>
+ 
  
 </body>
   </html>
