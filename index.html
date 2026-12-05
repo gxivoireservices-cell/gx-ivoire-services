@@ -1410,7 +1410,7 @@ const {error:stockError}=await supabaseClient
 nom_article:p.name,
 quantite:p.stock
 },{onConflict:"nom_article"});
-
+ 
 if(stockError){
 alert("Erreur de synchronisation du stock : "+stockError.message);
 console.error(stockError);
