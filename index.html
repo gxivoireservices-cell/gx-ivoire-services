@@ -787,7 +787,7 @@ return price.toLocaleString("fr-FR")+" FCFA";
 function productCard(product,index){
 
 let priceHTML=product.oldPrice
-<span class="promo-tag" style="display:inline-block;background:#F28C28;color:white;padding:5px 10px;border-radius:6px;font-size:11px;font-weight:bold;margin-bottom:6px;">🔥 PROMO</span>
+? <span class="promo-tag" style="display:inline-block;background:#F28C28;color:white;padding:5px 10px;border-radius:6px;font-size:11px;font-weight:bold;margin-bottom:6px;">🔥 PROMO</span>
 <span class="old-price" style="color:#888;text-decoration:line-through;font-size:13px;margin-right:6px;">${formatPrice(product.oldPrice)}</span>
 <span class="new-price" style="color:#16803D;font-size:18px;font-weight:bold;">${formatPrice(product.price)}</span>
 : `<div class="price">${formatPrice(product.price)}</div>`;
