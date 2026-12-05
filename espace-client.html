@@ -43,9 +43,22 @@ button {
   font-weight: bold;
 }
 </style>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  
 </head>
 
 <body>
+
+<script>
+const SUPABASE_URL = "https://eqlzynfrnkpfcczgghxc.supabase.co";
+const SUPABASE_ANON_KEY = "COLLE_ICI_TA_CLE_ANON_PUBLIQUE";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
+</script>
 
 <header>
 <h2>GX-IVOIRE SERVICES</h2>
