@@ -72,10 +72,95 @@ const supabaseClient = window.supabase.createClient(
 <input type="tel" id="telephoneClient"
 placeholder="Exemple : 0768693537">
 
-<button type="button">Consulter mes commandes</button>
+<label>Référence de commande :</label>
+
+<input
+type="text"
+id="referenceClient"
+placeholder="Exemple : GX-AB12CD34">
+
+<button type="button" onclick="consulterMesCommandes()">
+Consulter mes commandes
+</button>
 
 <div id="resultatsCommandes"></div>
 </div>
+
+<script>
+async function consulterMesCommandes(){
+
+const telephone = document.getElementById("telephoneClient").value.trim();
+const reference = document.getElementById("referenceClient").value.trim();
+const resultats = document.getElementById("resultatsCommandes");
+
+resultats.innerHTML = "";
+
+if(telephone === "" || reference === ""){
+alert("Veuillez saisir votre téléphone et votre référence de commande.");
+return;
+}
+
+resultats.textContent = "Recherche de vos commandes en cours...";
+
+try{
+
+const {data, error} = await supabaseClient.rpc(
+"consulter_commande_client",
+{
+p_telephone: telephone,
+p_reference: reference
+}
+);
+
+if(error){
+console.error(error);
+resultats.textContent = "Impossible de consulter les commandes. Veuillez réessayer.";
+return;
+}
+
+resultats.innerHTML = "";
+
+if(!data || data.length === 0){
+resultats.textContent = "Aucune commande trouvée. Vérifiez votre téléphone et votre référence.";
+return;
+}
+
+const titre = document.createElement("h3");
+titre.textContent = "Mes commandes";
+resultats.appendChild(titre);
+
+data.forEach(commande => {
+
+const bloc = document.createElement("div");
+bloc.style.cssText = "background:#f5f7f5;padding:15px;margin:12px 0;border-radius:10px;";
+
+const informations = [
+"Article : " + commande.article,
+"Quantité : " + commande.quantite,
+"Montant : " + Number(commande.montant).toLocaleString("fr-FR") + " FCFA",
+"Paiement : " + commande.statut_paiement,
+"Livraison : " + commande.statut_livraison,
+"État : " + (commande.annulee ? "Commande annulée" : "En cours de traitement"),
+"Date : " + new Date(commande.date_commande).toLocaleString("fr-FR")
+];
+
+informations.forEach(info => {
+const ligne = document.createElement("p");
+ligne.textContent = info;
+bloc.appendChild(ligne);
+});
+
+resultats.appendChild(bloc);
+
+});
+
+}catch(error){
+console.error(error);
+resultats.textContent = "Une erreur est survenue. Veuillez réessayer.";
+}
+
+}
+  </script>
 
 </body>
 </html>
