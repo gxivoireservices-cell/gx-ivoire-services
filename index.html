@@ -1366,12 +1366,13 @@ async function validateManualOrder(){
 
 let client=document.getElementById("clientCommande").value.trim();
 let numero=document.getElementById("numeroCommande").value.trim();
+let reference=document.getElementById("referenceCommande").value.trim();
 let index=document.getElementById("articleCommande").value;
 let q=Number(document.getElementById("quantiteCommande").value);
 let statut=document.getElementById("statutPaiement").value;
 let livraison=document.getElementById("statutLivraison").value;
 
-if(client===""||index===""||!Number.isInteger(q)||q<=0){
+if(client===""||numero===""||reference===""||index===""||!Number.isInteger(q)||q<=0){
 alert("Veuillez renseigner le client, l'article et une quantité valide.");
 return;
 }
@@ -1399,6 +1400,7 @@ const {data:commandeSupabase,error}=await supabaseClient
 .insert({
 client:client,
 telephone:numero,
+reference_commande:reference,
 article:p.name,
 quantite:q,
 montant:montant,
@@ -1443,6 +1445,7 @@ recordStockMovement(p.name,"Vente validée",q);
 let commandes=JSON.parse(localStorage.getItem("gxivoire_orders")||"[]");
 
 commandes.unshift({
+reference:reference,
 date:new Date().toLocaleString("fr-FR"),
 id:commandeSupabase.id,
 client:client,
@@ -1464,6 +1467,7 @@ alert("Commande enregistrée dans Supabase et stock mis à jour !");
 
 document.getElementById("clientCommande").value="";
 document.getElementById("numeroCommande").value="";
+document.getElementById("referenceCommande").value="";
 document.getElementById("montantCommande").value="";
 document.getElementById("articleCommande").value="";
 document.getElementById("quantiteCommande").value=1;
