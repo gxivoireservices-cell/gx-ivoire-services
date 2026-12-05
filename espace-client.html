@@ -80,6 +80,8 @@ button {
 </style>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
   
 </head>
 
@@ -211,6 +213,17 @@ resultats.appendChild(bloc);
 
 });
 
+const boutonFacture = document.createElement("button");
+boutonFacture.type = "button";
+boutonFacture.textContent = "📄 Télécharger ma facture PDF";
+boutonFacture.style.background = "#16803D";
+
+boutonFacture.onclick = function(){
+genererFacture(data);
+};
+
+resultats.appendChild(boutonFacture);
+
 }catch(error){
 console.error(error);
 resultats.textContent = "Une erreur est survenue. Veuillez réessayer.";
@@ -218,6 +231,102 @@ resultats.textContent = "Une erreur est survenue. Veuillez réessayer.";
 
 }
   </script>
+
+<script>
+function genererFacture(commandes){
+
+if(!window.jspdf || !window.jspdf.jsPDF){
+alert("Le service PDF n'est pas disponible. Vérifiez votre connexion internet.");
+return;
+}
+
+if(!commandes || commandes.length===0){
+alert("Aucune commande à facturer.");
+return;
+}
+
+const { jsPDF } = window.jspdf;
+const doc = new jsPDF();
+
+const premiere = commandes[0];
+const reference = premiere.reference_commande || "Sans référence";
+const date = premiere.date_commande
+? new Date(premiere.date_commande).toLocaleString("fr-FR")
+: new Date().toLocaleString("fr-FR");
+
+doc.setFontSize(18);
+doc.setTextColor(22,128,61);
+doc.text("GX-IVOIRE SERVICES",15,20);
+
+doc.setFontSize(10);
+doc.setTextColor(60,60,60);
+doc.text("Librairie - Papeterie - Bureautique - Immobilier",15,28);
+doc.text("Téléphone : 0768693537",15,35);
+
+doc.setFontSize(16);
+doc.setTextColor(242,140,40);
+doc.text("FACTURE",15,48);
+
+doc.setFontSize(10);
+doc.setTextColor(40,40,40);
+doc.text("Référence : "+reference,15,58);
+doc.text("Date : "+date,15,65);
+
+let y=80;
+let total=0;
+
+doc.setFontSize(11);
+doc.setTextColor(22,128,61);
+doc.text("Article",15,y);
+doc.text("Qté",120,y);
+doc.text("Montant (FCFA)",145,y);
+doc.line(15,y+3,195,y+3);
+
+y+=12;
+doc.setFontSize(10);
+doc.setTextColor(40,40,40);
+
+commandes.forEach(c=>{
+
+const montant=Number(c.montant)||0;
+total+=montant;
+
+if(y>270){
+doc.addPage();
+y=20;
+}
+
+const article=String(c.article||"Article");
+const lignes=doc.splitTextToSize(article,90);
+
+doc.text(lignes,15,y);
+doc.text(String(c.quantite||0),120,y);
+doc.text(montant.toLocaleString("fr-FR"),145,y);
+
+y+=Math.max(8,lignes.length*5);
+
+});
+
+if(y>265){
+doc.addPage();
+y=20;
+}
+
+doc.setFontSize(13);
+doc.setTextColor(242,140,40);
+doc.text("TOTAL : "+total.toLocaleString("fr-FR")+" FCFA",15,y+8);
+
+doc.setFontSize(10);
+doc.setTextColor(40,40,40);
+doc.text("Paiement : "+(premiere.statut_paiement||"Non renseigné"),15,y+20);
+doc.text("Livraison : "+(premiere.statut_livraison||"Non renseigné"),15,y+27);
+doc.text("Merci pour votre confiance !",15,y+40);
+
+const nomFichier=reference.replace(/[^a-z0-9_-]/gi,"_");
+doc.save("Facture_GX-"+nomFichier+".pdf");
+
+}
+</script>
 
 </body>
 </html>
