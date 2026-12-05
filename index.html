@@ -989,6 +989,14 @@ alert("Votre panier est vide.");
 return;
 }
 
+let nom=document.getElementById("clientNom").value.trim();
+let telephone=document.getElementById("clientTelephone").value.trim();
+
+if(nom===""||telephone===""){
+alert("Veuillez renseigner votre nom et votre numéro de téléphone.");
+return;
+}
+
 try{
 
 await loadProductsFromSupabase();
@@ -1010,7 +1018,16 @@ return;
 
 }
 
-let message="Bonjour GX-IVOIRE SERVICES, je souhaite commander :\n\n";
+let reference="GX-"+Date.now().toString(36).toUpperCase()
++"-"+Math.random().toString(36).substring(2,6).toUpperCase();
+
+let message="Bonjour GX-IVOIRE SERVICES.\n\n";
+
+message+="Nom du client : "+nom+"\n";
+message+="Téléphone : "+telephone+"\n";
+message+="Référence de commande : "+reference+"\n\n";
+
+message+="Articles commandés :\n\n";
 
 cart.forEach(item=>{
 message+=item.name+" x "+item.quantity+
@@ -1031,7 +1048,7 @@ console.error("Vérification du stock :",error);
 alert("Impossible de vérifier le stock. Veuillez réessayer.");
 }
 
-}
+ }
  
 
 displayProducts();
