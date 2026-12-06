@@ -59,6 +59,8 @@ button {
 </style>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
   
 </head>
 
@@ -181,6 +183,43 @@ resultats.appendChild(bloc);
 
 });
 
+// Regrouper les articles par référence de commande
+const groupesCommandes = {};
+
+data.forEach(commande => {
+  const ref = commande.reference_commande;
+
+  if (!groupesCommandes[ref]) {
+    groupesCommandes[ref] = [];
+  }
+
+  groupesCommandes[ref].push(commande);
+});
+
+// Créer un bouton PDF pour chaque commande
+Object.keys(groupesCommandes).forEach(ref => {
+
+  const boutonPDF = document.createElement("button");
+
+  boutonPDF.type = "button";
+  boutonPDF.textContent = "📄 Télécharger la facture " + ref;
+
+  boutonPDF.style.background = "#16803D";
+  boutonPDF.style.color = "white";
+  boutonPDF.style.padding = "12px";
+  boutonPDF.style.border = "none";
+  boutonPDF.style.borderRadius = "8px";
+  boutonPDF.style.margin = "10px 0";
+  boutonPDF.style.width = "100%";
+
+  boutonPDF.onclick = function() {
+    genererFactureCommande(ref, groupesCommandes[ref]);
+  };
+
+  resultats.appendChild(boutonPDF);
+
+});
+
 const total = document.createElement("h3");
 total.textContent = "Total des montants enregistrés : " +
 totalDepense.toLocaleString("fr-FR") + " FCFA";
@@ -195,6 +234,74 @@ resultats.textContent = "Une erreur est survenue. Veuillez réessayer.";
 }
 
 }
+
+function genererFactureCommande(reference, commandes){
+
+if(!window.jspdf || !window.jspdf.jsPDF){
+alert("La bibliothèque PDF n'est pas disponible.");
+return;
+}
+
+const { jsPDF } = window.jspdf;
+const doc = new jsPDF();
+
+let y = 20;
+let total = 0;
+
+doc.setFontSize(18);
+doc.setTextColor(22,128,61);
+doc.text("GX-IVOIRE SERVICES", 20, y);
+
+y += 12;
+
+doc.setFontSize(14);
+doc.setTextColor(0,0,0);
+doc.text("FACTURE CLIENT", 20, y);
+
+y += 10;
+
+doc.setFontSize(11);
+doc.text("Reference : " + reference, 20, y);
+
+y += 8;
+
+doc.text("Date : " + new Date().toLocaleDateString("fr-FR"), 20, y);
+
+y += 15;
+
+commandes.forEach(commande => {
+
+const montant = Number(commande.montant) || 0;
+total += montant;
+
+if(y > 260){
+doc.addPage();
+y = 20;
+}
+
+doc.text("Article : " + String(commande.article || ""), 20, y);
+y += 7;
+
+doc.text("Quantite : " + commande.quantite, 20, y);
+y += 7;
+
+doc.text("Montant : " + montant.toLocaleString("fr-FR") + " FCFA", 20, y);
+y += 12;
+
+});
+
+doc.setFontSize(13);
+doc.text("TOTAL : " + total.toLocaleString("fr-FR") + " FCFA", 20, y);
+
+y += 12;
+
+doc.setFontSize(10);
+doc.text("Merci pour votre confiance !", 20, y);
+
+doc.save("Facture-" + reference + ".pdf");
+
+}
+  
   </script>
 
 </body>
