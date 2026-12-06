@@ -90,12 +90,112 @@ type="tel"
 id="telephoneHistorique"
 placeholder="Exemple : 0768693537">
 
+<label>Référence d'une ancienne commande :</label>
+
+<input
+type="text"
+id="referenceVerification"
+placeholder="Exemple : GX-AB12CD34">
+
 <button type="button" onclick="chargerHistorique()">
 Consulter mon historique
 </button>
 
 <div id="resultatsHistorique"></div>
 </div>
+
+<script>
+async function chargerHistorique(){
+
+const telephone = document.getElementById("telephoneHistorique").value.trim();
+const reference = document.getElementById("referenceVerification").value.trim();
+const resultats = document.getElementById("resultatsHistorique");
+
+resultats.innerHTML = "";
+
+if(telephone === "" || reference === ""){
+alert("Veuillez saisir votre téléphone et une référence de commande.");
+return;
+}
+
+resultats.textContent = "Chargement de votre historique...";
+
+try{
+
+const {data, error} = await supabaseClient.rpc(
+"consulter_historique_client",
+{
+p_telephone: telephone,
+p_reference: reference
+}
+);
+
+if(error){
+console.error(error);
+resultats.textContent = "Impossible de charger votre historique. Veuillez réessayer.";
+return;
+}
+
+resultats.innerHTML = "";
+
+if(!data || data.length === 0){
+resultats.textContent = "Aucune commande trouvée. Vérifiez votre téléphone et votre référence.";
+return;
+}
+
+const titre = document.createElement("h3");
+titre.textContent = "Toutes mes commandes";
+resultats.appendChild(titre);
+
+let totalDepense = 0;
+
+data.forEach(commande => {
+
+const bloc = document.createElement("div");
+bloc.className = "historique-card";
+
+const article = document.createElement("h4");
+article.textContent = "📦 " + commande.article;
+bloc.appendChild(article);
+
+const montant = Number(commande.montant) || 0;
+totalDepense += montant;
+
+const informations = [
+"Référence : " + commande.reference_commande,
+"Quantité : " + commande.quantite,
+"Montant : " + montant.toLocaleString("fr-FR") + " FCFA",
+"Date : " + new Date(commande.date_commande).toLocaleString("fr-FR"),
+"Paiement : " + commande.statut_paiement,
+"Livraison : " + commande.statut_livraison,
+"État : " + (commande.annulee ? "Commande annulée" : "En cours de traitement")
+];
+
+informations.forEach(info => {
+const ligne = document.createElement("p");
+ligne.textContent = info;
+bloc.appendChild(ligne);
+});
+
+resultats.appendChild(bloc);
+
+});
+
+const total = document.createElement("h3");
+total.textContent = "Total des montants enregistrés : " +
+totalDepense.toLocaleString("fr-FR") + " FCFA";
+
+resultats.appendChild(total);
+
+}catch(error){
+
+console.error(error);
+resultats.textContent = "Une erreur est survenue. Veuillez réessayer.";
+
+}
+
+}
+  </script>
 
 </body>
 </html>
