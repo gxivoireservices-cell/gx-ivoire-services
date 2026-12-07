@@ -212,6 +212,28 @@ remplissage.style.background = "#16803D";
 barre.appendChild(remplissage);
 progression.appendChild(barre);
 
+const listeEtapes = document.createElement("div");
+listeEtapes.style.marginTop = "12px";
+
+etapesLivraison.forEach((etape, index) => {
+
+  const ligneEtape = document.createElement("p");
+
+  ligneEtape.textContent =
+    (positionEtape >= index ? "✓ " : "○ ") + etape;
+
+  ligneEtape.style.color =
+    positionEtape >= index ? "#16803D" : "#888";
+
+  ligneEtape.style.fontWeight =
+    positionEtape >= index ? "bold" : "normal";
+
+  listeEtapes.appendChild(ligneEtape);
+
+});
+
+progression.appendChild(listeEtapes);
+
 const texteStatut = document.createElement("p");
 texteStatut.textContent =
   positionEtape >= 0
