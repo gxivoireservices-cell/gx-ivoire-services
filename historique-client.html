@@ -235,7 +235,7 @@ resultats.textContent = "Une erreur est survenue. Veuillez réessayer.";
 
 }
 
-function genererFactureCommande(reference, commandes){
+async function genererFactureCommande(reference, commandes){
 
 if(!window.jspdf || !window.jspdf.jsPDF){
 alert("La bibliothèque PDF n'est pas disponible.");
@@ -245,18 +245,60 @@ return;
 const { jsPDF } = window.jspdf;
 const doc = new jsPDF();
 
+let logoBase64 = null;
+
+try {
+  const imageLogo = new Image();
+  imageLogo.src = "1793975161703.jpg";
+
+  await new Promise((resolve, reject) => {
+    imageLogo.onload = resolve;
+    imageLogo.onerror = reject;
+  });
+
+  const canvas = document.createElement("canvas");
+  canvas.width = imageLogo.width;
+  canvas.height = imageLogo.height;
+
+  const contexte = canvas.getContext("2d");
+  contexte.drawImage(imageLogo, 0, 0);
+
+  logoBase64 = canvas.toDataURL("image/jpeg");
+
+} catch (erreur) {
+  console.log("Logo non chargé :", erreur);
+}
+
 let y = 20;
 let total = 0;
 
+if(logoBase64){
+  doc.addImage(logoBase64, "JPEG", 20, 10, 25, 25);
+  y = 30;
+  }
+
 doc.setFontSize(18);
-doc.setTextColor(22,128,61);
-doc.text("GX-IVOIRE SERVICES", 20, y);
+doc.setTextColor(22,128,61)
+doc.text("GX-IVOIRE SERVICES", 50, 23);
 
 y += 12;
 
 doc.setFontSize(14);
 doc.setTextColor(0,0,0);
+doc.setFontSize(9);
+doc.setTextColor(80,80,80);
+
+doc.text(
+  "Librairie • Papeterie • Bureautique • Immobilier",
+  50,
+  30
+);
+
+doc.text("Tél. : 0768693537", 50, 36);
 doc.text("FACTURE CLIENT", 20, y);
+doc.setDrawColor(242,140,40);
+doc.setLineWidth(1);
+doc.line(20, y + 5, 190, y + 5);
 
 y += 10;
 
