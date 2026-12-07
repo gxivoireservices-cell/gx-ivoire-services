@@ -149,6 +149,20 @@ const titre = document.createElement("h3");
 titre.textContent = "Toutes mes commandes";
 resultats.appendChild(titre);
 
+const boutonActualiser = document.createElement("button");
+boutonActualiser.type = "button";
+boutonActualiser.textContent = "🔄 Actualiser mon suivi";
+boutonActualiser.style.background = "#16803D";
+boutonActualiser.style.color = "white";
+boutonActualiser.style.padding = "12px";
+boutonActualiser.style.border = "none";
+boutonActualiser.style.borderRadius = "8px";
+boutonActualiser.style.margin = "10px 0";
+boutonActualiser.style.width = "100%";
+boutonActualiser.onclick = chargerHistorique;
+
+resultats.appendChild(boutonActualiser);
+
 let totalDepense = 0;
 
 data.forEach(commande => {
