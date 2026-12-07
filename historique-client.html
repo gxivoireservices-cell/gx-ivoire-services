@@ -173,11 +173,60 @@ const informations = [
 "État : " + (commande.annulee ? "Commande annulée" : "En cours de traitement")
 ];
 
+// Barre de progression de la commande
+const etapesLivraison = [
+  "À préparer",
+  "En livraison",
+  "Livrée",
+  "Retirée"
+];
+
+const statutActuel = commande.statut_livraison;
+const positionEtape = etapesLivraison.indexOf(statutActuel);
+
+const progression = document.createElement("div");
+progression.style.margin = "15px 0";
+progression.style.padding = "12px";
+progression.style.background = "#f5f5f5";
+progression.style.borderRadius = "8px";
+
+const titreProgression = document.createElement("strong");
+titreProgression.textContent = "Suivi de votre commande";
+progression.appendChild(titreProgression);
+
+const barre = document.createElement("div");
+barre.style.height = "10px";
+barre.style.background = "#ddd";
+barre.style.borderRadius = "10px";
+barre.style.marginTop = "12px";
+barre.style.overflow = "hidden";
+
+const remplissage = document.createElement("div");
+remplissage.style.height = "100%";
+remplissage.style.width =
+  positionEtape >= 0
+    ? ((positionEtape + 1) / etapesLivraison.length * 100) + "%"
+    : "0%";
+remplissage.style.background = "#16803D";
+
+barre.appendChild(remplissage);
+progression.appendChild(barre);
+
+const texteStatut = document.createElement("p");
+texteStatut.textContent =
+  positionEtape >= 0
+    ? "Statut actuel : " + statutActuel
+    : "Statut : en attente de mise à jour";
+
+progression.appendChild(texteStatut);
+
 informations.forEach(info => {
 const ligne = document.createElement("p");
 ligne.textContent = info;
 bloc.appendChild(ligne);
 });
+
+bloc.appendChild(progression);
 
 resultats.appendChild(bloc);
 
