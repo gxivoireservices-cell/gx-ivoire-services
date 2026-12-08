@@ -182,6 +182,7 @@ const informations = [
 "Quantité : " + commande.quantite,
 "Montant : " + montant.toLocaleString("fr-FR") + " FCFA",
 "Date : " + new Date(commande.date_commande).toLocaleString("fr-FR"),
+"Date prévue de livraison : " + (commande.date_livraison_prevue ? new Date(commande.date_livraison_prevue + "T00:00:00").toLocaleDateString("fr-FR") : "En attente de confirmation"),
 "Paiement : " + commande.statut_paiement,
 "Livraison : " + commande.statut_livraison,
 "État : " + (commande.annulee ? "Commande annulée" : "En cours de traitement")
