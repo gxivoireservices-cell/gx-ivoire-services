@@ -1281,6 +1281,14 @@ c.article.toLowerCase().includes(terme)
 </select>
 </td>
 <td style="padding:10px;border:1px solid #ddd">
+<input
+type="date"
+value="${c.date_livraison_prevue||""}"
+onchange="updateEstimatedDeliveryDate(${commandes.indexOf(c)},this.value)"
+style="padding:6px;width:145px;border:1px solid #ccc;border-radius:5px"
+>
+</td>
+<td style="padding:10px;border:1px solid #ddd">
 <select onchange="updateDeliveryStatus(${commandes.indexOf(c)},this.value)">
 <option value="À préparer" ${c.livraison==="À préparer"?"selected":""}>À préparer</option>
 <option value="En livraison" ${c.livraison==="En livraison"?"selected":""}>En livraison</option>
@@ -1323,6 +1331,38 @@ localStorage.setItem("gxivoire_orders",JSON.stringify(commandes));
 renderOrderHistory();
 
 alert("Statut de livraison synchronisé avec Supabase !");
+}
+
+async function updateEstimatedDeliveryDate(i,newDate){
+
+let commandes=JSON.parse(localStorage.getItem("gxivoire_orders")||"[]");
+let c=commandes[i];
+
+if(!c||!c.id){
+alert("Identifiant de commande introuvable.");
+return;
+}
+
+const {data,error}=await supabaseClient
+.from("gx_orders")
+.update({date_livraison_prevue:newDate||null})
+.eq("id",c.id)
+.select();
+
+if(error||!data||data.length===0){
+alert("Erreur lors de l'enregistrement de la date prévue.");
+console.error(error);
+return;
+}
+
+c.date_livraison_prevue=newDate||null;
+commandes[i]=c;
+
+localStorage.setItem("gxivoire_orders",JSON.stringify(commandes));
+
+renderOrderHistory();
+
+alert("Date prévue de livraison enregistrée avec succès !");
 }
  
 async function updatePaymentStatus(i,newStatus){
