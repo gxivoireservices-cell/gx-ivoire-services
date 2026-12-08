@@ -188,6 +188,20 @@ const informations = [
 ];
 
 // Barre de progression de la commande
+if (commande.annulee) {
+
+  const annulation = document.createElement("p");
+  annulation.textContent = "❌ Cette commande a été annulée.";
+  annulation.style.color = "#d32f2f";
+  annulation.style.fontWeight = "bold";
+  annulation.style.padding = "12px";
+  annulation.style.background = "#ffebee";
+  annulation.style.borderRadius = "8px";
+
+  bloc.appendChild(annulation);
+
+}
+  
 const etapesLivraison = [
   "À préparer",
   "En livraison",
@@ -262,7 +276,9 @@ ligne.textContent = info;
 bloc.appendChild(ligne);
 });
 
-bloc.appendChild(progression);
+if (!commande.annulee) {
+  bloc.appendChild(progression);
+}
 
 resultats.appendChild(bloc);
 
