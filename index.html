@@ -1722,6 +1722,7 @@ class="whatsapp-float">
   <button onclick="adminLogin()">Se connecter</button>
   <button id="logout-button" onclick="adminLogout()" style="display:none">Déconnexion</button>
   <button id="catalog-button" onclick="showCatalogManager()" style="display:none">📦 Gestion du catalogue</button>
+  <button id="theme-button" onclick="window.location.href='personnalisation.html'" style="display:none">🎨 Personnaliser la boutique</button>
   <p id="login-message"></p>
 </div>
  
@@ -1917,6 +1918,7 @@ document.getElementById("registre-commandes").style.display="none";
 
 document.getElementById("logout-button").style.display="none";
 document.getElementById("catalog-button").style.display="none";
+document.getElementById("theme-button").style.display="none";
 document.querySelector('button[onclick="adminLogin()"]').style.display="inline-block";
 document.getElementById("login-message").textContent="Déconnexion réussie !";
 
@@ -1940,6 +1942,7 @@ async function adminLogin() {
 message.textContent = "Connexion réussie !";
 document.getElementById("logout-button").style.display="inline-block";
 document.getElementById("catalog-button").style.display="inline-block";
+document.getElementById("theme-button").style.display="inline-block";
 document.querySelector('button[onclick="adminLogin()"]').style.display="none";
 document.getElementById("gestion-stock").style.display="block";
 document.getElementById("tableau-bord").style.display="block";
