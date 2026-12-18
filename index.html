@@ -9,13 +9,19 @@
 <title>GX-IVOIRE SERVICES</title>
 
 <style>
+:root {
+  --couleur-principale: #16803D;
+  --couleur-secondaire: #F28C28;
+  --couleur-fond: #FFFFFF;
+  --couleur-texte: #222222;
+}
 *{box-sizing:border-box}
 body{
  margin:0;font-family:Arial,sans-serif;
- background:#f5f7f5;color:#222
+ background:var(--couleur-fond);color:var(--couleur-texte)
 }
 header{
- background:#16803D;color:white;padding:15px;
+ background:var(--couleur-principale);color:white;padding:15px;
  text-align:center
 }
 .logo{
@@ -24,7 +30,7 @@ header{
 }
 header h1{margin:8px 0;font-size:24px}
 nav{
-background:#105c2c;
+background:var(--couleur-principale);
 padding:12px 10px;
 display:flex;
 justify-content:flex-start;
@@ -45,13 +51,13 @@ text-decoration:none;
 font-weight:bold;
 padding:10px 14px;
 border-radius:25px;
-background:#16803D;
+background:var(--couleur-principale);
 flex-shrink:0;
 transition:0.3s;
 }
 
 nav a:hover{
-background:#F28C28;
+background:var(--couleur-secondaire);
 }
 section{padding:20px}
 .hero{
@@ -107,22 +113,22 @@ background:#e67813;
 transform:scale(1.04);
 }
 .btn{
- display:inline-block;background:#F28C28;color:white;
+ display:inline-block;background:var(--couleur-secondaire);color:white;
  padding:12px 18px;border-radius:8px;
  text-decoration:none;font-weight:bold;border:none;cursor:pointer
 }
 h2.section-title{
- text-align:center;color:#16803D
+ text-align:center;color:var(--couleur-principale)
 }
 .categories{
  display:flex;flex-wrap:wrap;justify-content:center;gap:8px;
  margin-bottom:20px
 }
 .categories button{
- background:#16803D;color:white;border:none;
+ background:var(--couleur-principale);color:white;border:none;
  padding:10px 14px;border-radius:6px;cursor:pointer
 }
-.categories button.active{background:#F28C28;color:white}
+.categories button.active{background:var(--couleur-secondaire);color:white}
 input[type="search"]{
  width:100%;max-width:500px;display:block;margin:15px auto;
  padding:12px;border:1px solid #ccc;border-radius:8px
@@ -1728,6 +1734,33 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
+
+async function appliquerPersonnalisation() {
+  try {
+    const { data, error } = await supabaseClient
+      .from("gx_store_settings")
+      .select("*")
+      .eq("id", "default")
+      .single();
+
+    if (error || !data) {
+      console.log("Personnalisation non chargée :", error);
+      return;
+    }
+
+    const root = document.documentElement;
+
+    root.style.setProperty("--couleur-principale", data.primary_color);
+    root.style.setProperty("--couleur-secondaire", data.secondary_color);
+    root.style.setProperty("--couleur-fond", data.background_color);
+    root.style.setProperty("--couleur-texte", data.text_color);
+
+  } catch (error) {
+    console.log("Erreur personnalisation :", error);
+  }
+}
+
+appliquerPersonnalisation();
 
 async function loadStockHistoryFromSupabase(){
 
