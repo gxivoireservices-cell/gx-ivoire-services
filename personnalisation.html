@@ -1,1 +1,302 @@
 
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personnalisation - GX-IVOIRE SERVICES</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root {
+  --primary:#16803D;
+  --secondary:#F28C28;
+  --background:#FFFFFF;
+  --text:#222222;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  padding:18px;
+  font-family:Arial,sans-serif;
+  background:#f2f5f2;
+  color:#222;
+}
+.container {
+  max-width:650px;
+  margin:auto;
+}
+header {
+  background:var(--primary);
+  color:white;
+  padding:22px;
+  border-radius:14px;
+  text-align:center;
+}
+header h2 {margin:0 0 8px}
+.card {
+  background:white;
+  padding:18px;
+  margin-top:16px;
+  border-radius:14px;
+  box-shadow:0 2px 9px #00000012;
+}
+label {
+  display:block;
+  font-weight:bold;
+  margin:15px 0 8px;
+}
+input[type=color] {
+  width:100%;
+  height:48px;
+  border:0;
+  cursor:pointer;
+}
+select,button {
+  width:100%;
+  padding:13px;
+  border-radius:9px;
+  border:1px solid #ddd;
+  font-size:15px;
+  margin-top:10px;
+}
+button {
+  background:var(--primary);
+  color:white;
+  border:0;
+  font-weight:bold;
+  cursor:pointer;
+}
+button.secondary {
+  background:var(--secondary);
+}
+button.reset {
+  background:#555;
+}
+.preview {
+  margin-top:15px;
+  padding:22px;
+  border-radius:12px;
+  background:var(--background);
+  color:var(--text);
+  border:1px solid #ddd;
+}
+.preview h3 {color:var(--primary)}
+.preview button {
+  background:var(--secondary);
+}
+#message {
+  margin-top:14px;
+  font-weight:bold;
+  overflow-wrap:anywhere;
+}
+.small {
+  color:#666;
+  font-size:13px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+<h2>GX-IVOIRE SERVICES</h2>
+<p>Personnalisation de la boutique</p>
+</header>
+
+<div class="card">
+<h3>Choisir un thème</h3>
+<select id="theme">
+<option value="default">Thème classique GX-IVOIRE</option>
+<option value="blue">Thème bleu professionnel</option>
+<option value="dark">Thème sombre</option>
+<option value="orange">Thème orange</option>
+<option value="nature">Thème nature</option>
+</select>
+
+<label>Couleur principale</label>
+<input type="color" id="primary" value="#16803D">
+
+<label>Couleur secondaire</label>
+<input type="color" id="secondary" value="#F28C28">
+
+<label>Couleur de fond</label>
+<input type="color" id="background" value="#FFFFFF">
+
+<label>Couleur du texte</label>
+<input type="color" id="text" value="#222222">
+
+<h3>Aperçu en direct</h3>
+<div class="preview" id="preview">
+<h3>Bienvenue chez GX-IVOIRE SERVICES</h3>
+<p>Librairie • Papeterie • Bureautique • Immobilier</p>
+<button type="button">Découvrir la boutique</button>
+</div>
+
+<button type="button" onclick="saveSettings()">Enregistrer les couleurs</button>
+<button type="button" class="secondary" onclick="loadSettings()">Recharger les couleurs enregistrées</button>
+<button type="button" class="reset" onclick="restoreDefaults()">Restaurer les couleurs initiales</button>
+
+<p id="message"></p>
+<p class="small">Les changements enregistrés seront ensuite appliqués au site principal.</p>
+</div>
+</div>
+
+<script>
+const SUPABASE_URL = "https://eqlzynfrnkpfcczgghxc.supabase.co";
+
+// Remplacer cette valeur par la même clé publique
+// que celle utilisée dans index.html.
+const SUPABASE_KEY = "COLLER_ICI_LA_CLE_PUBLIQUE";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const defaults = {
+  primary:"#16803D",
+  secondary:"#F28C28",
+  background:"#FFFFFF",
+  text:"#222222"
+};
+
+const themes = {
+  default:defaults,
+  blue:{
+    primary:"#145DA0",
+    secondary:"#42A5F5",
+    background:"#FFFFFF",
+    text:"#172B4D"
+  },
+  dark:{
+    primary:"#16803D",
+    secondary:"#F28C28",
+    background:"#202124",
+    text:"#FFFFFF"
+  },
+  orange:{
+    primary:"#D65A00",
+    secondary:"#F28C28",
+    background:"#FFF7ED",
+    text:"#332211"
+  },
+  nature:{
+    primary:"#286B45",
+    secondary:"#D6A84F",
+    background:"#F4F8EF",
+    text:"#243629"
+  }
+};
+
+const fields = {
+  primary:document.getElementById("primary"),
+  secondary:document.getElementById("secondary"),
+  background:document.getElementById("background"),
+  text:document.getElementById("text")
+};
+
+function showMessage(message,error=false) {
+  const el=document.getElementById("message");
+  el.textContent=message;
+  el.style.color=error?"#c62828":"#16803D";
+}
+
+function applyColors(colors) {
+  fields.primary.value=colors.primary;
+  fields.secondary.value=colors.secondary;
+  fields.background.value=colors.background;
+  fields.text.value=colors.text;
+
+  document.documentElement.style.setProperty("--primary",colors.primary);
+  document.documentElement.style.setProperty("--secondary",colors.secondary);
+  document.documentElement.style.setProperty("--background",colors.background);
+  document.documentElement.style.setProperty("--text",colors.text);
+}
+
+Object.values(fields).forEach(field=>{
+  field.addEventListener("input",()=>{
+    applyColors({
+      primary:fields.primary.value,
+      secondary:fields.secondary.value,
+      background:fields.background.value,
+      text:fields.text.value
+    });
+  });
+});
+
+document.getElementById("theme").addEventListener("change",event=>{
+  applyColors(themes[event.target.value]);
+});
+
+async function checkAdmin() {
+  const {data,error}=await supabaseClient.auth.getUser();
+  if(error || !data.user) {
+    showMessage("Connexion administrateur requise. Connecte-toi d'abord depuis la boutique.",true);
+    return false;
+  }
+
+  if(data.user.id!=="c9a9f616-e5ec-4b9e-a6c1-b9819d6480d9") {
+    showMessage("Accès réservé à l'administrateur.",true);
+    return false;
+  }
+  return true;
+}
+
+async function loadSettings() {
+  if(!(await checkAdmin())) return;
+
+  const {data,error}=await supabaseClient
+    .from("gx_store_settings")
+    .select("*")
+    .eq("id","default")
+    .single();
+
+  if(error) {
+    showMessage("Erreur de chargement : "+error.message,true);
+    return;
+  }
+
+  applyColors({
+    primary:data.primary_color,
+    secondary:data.secondary_color,
+    background:data.background_color,
+    text:data.text_color
+  });
+  showMessage("Couleurs enregistrées chargées.");
+}
+
+async function saveSettings() {
+  if(!(await checkAdmin())) return;
+
+  const values={
+    id:"default",
+    primary_color:fields.primary.value,
+    secondary_color:fields.secondary.value,
+    background_color:fields.background.value,
+    text_color:fields.text.value,
+    updated_at:new Date().toISOString()
+  };
+
+  const {error}=await supabaseClient
+    .from("gx_store_settings")
+    .upsert(values,{onConflict:"id"});
+
+  if(error) {
+    showMessage("Erreur d'enregistrement : "+error.message,true);
+    return;
+  }
+
+  showMessage("Personnalisation enregistrée avec succès !");
+}
+
+async function restoreDefaults() {
+  applyColors(defaults);
+  document.getElementById("theme").value="default";
+  await saveSettings();
+}
+
+applyColors(defaults);
+loadSettings();
+</script>
+</body>
+</html>
