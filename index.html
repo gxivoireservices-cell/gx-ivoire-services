@@ -160,11 +160,12 @@ z-index:9999;
 font-size:15px;
 }
 .delivery-box{
-background:white;
+background:var(--couleur-fond);
+color:var(--couleur-texte);
 padding:20px;
 margin:15px;
 border-radius:14px;
-border-left:6px solid #F28C28;
+border-left:6px solid var(--couleur-secondaire);
 box-shadow:0 4px 12px rgba(0,0,0,0.10);
 text-align:center;
 }
@@ -231,7 +232,7 @@ display:inline-block;
 margin-bottom:8px;
 }
 .card button{
-background:#16803D;
+background:var(--couleur-principale);
 color:white;
 border:none;
 padding:12px;
@@ -247,8 +248,11 @@ background:#105c2c;
 transform:scale(1.02);
  }
 .cart-box{
- background:white;border-radius:10px;padding:15px;
- box-shadow:0 2px 8px #0001
+ background:var(--couleur-fond);
+ color:var(--couleur-texte);
+ border-radius:10px;
+ padding:15px;
+ box-shadow:0 2px 8px #0001;
 }
 .cart-item{
  border-bottom:1px solid #ddd;padding:12px 0
@@ -267,11 +271,18 @@ transform:scale(1.02);
  gap:12px
 }
 .service{
- background:white;padding:18px;border-radius:10px;
- text-align:center;box-shadow:0 2px 8px #0001
+ background:var(--couleur-fond);
+ color:var(--couleur-texte);
+ padding:18px;
+ border-radius:10px;
+ text-align:center;
+ box-shadow:0 2px 8px #0001;
 }
 footer{
- background:#105c2c;color:white;text-align:center;padding:20px
+ background:var(--couleur-principale);
+ color:white;
+ text-align:center;
+ padding:20px;
 }
 footer a{color:white}
 .empty{text-align:center;color:#777;padding:20px}
@@ -279,8 +290,8 @@ footer a{color:white}
 /* NOUVEAU DESIGN GX-IVOIRE SERVICES */
 
 body {
-  background: #f5f7f5;
-  color: #26332a;
+  background: var(--couleur-fond);
+  color: var(--couleur-texte);
   font-family: Arial, sans-serif;
 }
 
@@ -326,7 +337,8 @@ input, select, textarea {
 }
 
 .card {
-  background: white;
+  background: var(--couleur-fond);
+  color: var(--couleur-texte);
   border-radius: 14px;
   padding: 10px;
   box-shadow: 0 2px 10px rgba(0,0,0,0.07);
