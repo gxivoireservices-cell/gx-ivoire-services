@@ -59,9 +59,17 @@ transition:0.3s;
 nav a:hover{
 background:var(--couleur-secondaire);
 }
-section{padding:20px}
+section{
+padding:20px;
+background:var(--couleur-fond);
+color:var(--couleur-texte);
+}
 .hero{
-background:linear-gradient(135deg,#105c2c,#16803D,#31a354);
+background:linear-gradient(
+  135deg,
+  var(--couleur-principale),
+  var(--couleur-secondaire)
+);
 color:white;
 text-align:center;
 padding:55px 20px;
@@ -2204,7 +2212,7 @@ body {
   bottom: 0;
   left: 0;
   width: 100%;
-  background: white;
+  background: var(--couleur-fond);
   display: flex;
   justify-content: space-around;
   padding: 10px 2px;
@@ -2214,14 +2222,14 @@ body {
 
 .menu-bas a {
   text-decoration: none;
-  color: #16803D;
+  color: var(--couleur-principale);
   font-size: 11px;
   font-weight: bold;
   text-align: center;
   display: flex;
   flex-direction: column;
   gap: 4px;
-}
+  }
 
 .menu-bas span {
   font-size: 21px;
