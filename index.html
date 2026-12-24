@@ -1797,7 +1797,9 @@ async function appliquerPersonnalisation() {
   }
 }
 
-appliquerPersonnalisation();
+document.addEventListener("DOMContentLoaded", async function() {
+  await appliquerPersonnalisation();
+});
 
 async function loadStockHistoryFromSupabase(){
 
