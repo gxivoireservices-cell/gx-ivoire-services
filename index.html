@@ -311,12 +311,28 @@ body {
   font-family: Arial, sans-serif;
 }
 
+
 header {
-  background: #16803D;
+  background: var(--couleur-principale);
   color: white;
   padding: 15px;
   border-radius: 0 0 18px 18px;
+  text-align: center;
 }
+
+#searchInput {
+  display: block;
+  width: 90%;
+  max-width: 500px;
+  margin: 0 auto 15px auto;
+  padding: 12px 15px;
+  border: 2px solid var(--couleur-secondaire);
+  border-radius: 25px;
+  font-size: 16px;
+  box-sizing: border-box;
+  outline: none;
+}
+  
 
 .logo {
   object-fit: contain;
@@ -378,11 +394,21 @@ input, select, textarea {
 
 <body>
 
+
 <header>
+
+<input type="search" id="searchInput"
+placeholder="Rechercher un article..."
+oninput="displayProducts()">
+
 <img src="1793975161703.jpg" class="logo" alt="GX-IVOIRE SERVICES">
+
 <h1>GX-IVOIRE SERVICES</h1>
+
 <p>Librairie • Papeterie • Bureautique • Immobilier</p>
+
 </header>
+  
 
 <nav>
 <a href="#accueil">🏠 Accueil</a>
