@@ -916,10 +916,14 @@ ${product.stock !== undefined && product.stock <= 0
 }
 
 
+
 function displayProducts(){
 
 let container=document.getElementById("products");
-let search=document.getElementById("searchInput").value.toLowerCase();
+let searchInput=document.getElementById("searchInput");
+let suggestions=document.getElementById("searchSuggestions");
+
+let search=searchInput.value.trim().toLowerCase();
 
 let filtered=productsData.map((p,i)=>({...p,index:i}))
 .filter(p=>
@@ -927,10 +931,69 @@ let filtered=productsData.map((p,i)=>({...p,index:i}))
 p.name.toLowerCase().includes(search)
 );
 
+// Affichage des produits dans la boutique
 container.innerHTML=filtered.length
 ? filtered.map(p=>productCard(p,p.index)).join("")
 : `<p class="empty">Aucun article trouvé.</p>`;
+
+// Affichage des résultats sous la barre de recherche
+if(search.length>0){
+
+suggestions.innerHTML=filtered.length
+? filtered.map(p=>`
+<div class="suggestion-item" onclick="goToSearchResult(${p.index})">
+${p.name}
+</div>
+`).join("")
+: `<div class="suggestion-item">Aucun article trouvé.</div>`;
+
+suggestions.style.display="block";
+
+}else{
+
+suggestions.innerHTML="";
+suggestions.style.display="none";
+
 }
+
+}
+
+
+function goToSearchResult(index){
+
+const productsSection=document.getElementById("products");
+const searchSuggestions=document.getElementById("searchSuggestions");
+
+searchSuggestions.style.display="none";
+
+productsSection.scrollIntoView({
+behavior:"smooth",
+block:"start"
+});
+
+}
+
+
+document.getElementById("searchInput").addEventListener("keydown", function(event){
+
+if(event.key === "Enter"){
+
+event.preventDefault();
+
+const suggestions = document.getElementById("searchSuggestions");
+
+suggestions.style.display = "none";
+
+document.getElementById("products").scrollIntoView({
+behavior: "smooth",
+block: "start"
+});
+
+}
+
+});
+  
+
  
 function displayNewProducts(){
 const newItems = productsData.slice(-6);
