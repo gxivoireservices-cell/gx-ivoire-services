@@ -332,7 +332,31 @@ header {
   box-sizing: border-box;
   outline: none;
 }
-  
+
+ 
+#searchSuggestions {
+  display: none;
+  width: 90%;
+  max-width: 500px;
+  margin: 0 auto 15px auto;
+  background: white;
+  color: #222;
+  border-radius: 12px;
+  text-align: left;
+  max-height: 300px;
+  overflow-y: auto;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+}
+
+#searchSuggestions .suggestion-item {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+  cursor: pointer;
+}
+
+#searchSuggestions .suggestion-item:last-child {
+  border-bottom: none;
+}
 
 .logo {
   object-fit: contain;
@@ -401,6 +425,8 @@ input, select, textarea {
 placeholder="Rechercher un article..."
 oninput="displayProducts()">
 
+<div id="searchSuggestions"></div>
+  
 <img src="1793975161703.jpg" class="logo" alt="GX-IVOIRE SERVICES">
 
 <h1>GX-IVOIRE SERVICES</h1>
