@@ -322,9 +322,14 @@ header {
 
 #searchInput {
   display: block;
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
   width: 90%;
   max-width: 500px;
-  margin: 0 auto 15px auto;
+  margin: 10px auto;
   padding: 12px 15px;
   border: 2px solid var(--couleur-secondaire);
   border-radius: 25px;
