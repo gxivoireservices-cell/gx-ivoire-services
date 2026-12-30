@@ -1112,7 +1112,25 @@ cart=cart.filter(i=>i.index!==index);
 displayCart();
 }
 
+function updateCartCount(){
+
+let badge=document.getElementById("cartCount");
+
+if(!badge) return;
+
+let totalItems=cart.reduce((total,item)=>{
+return total+Number(item.quantity);
+},0);
+
+badge.textContent=totalItems;
+
+badge.style.display=totalItems>0?"flex":"none";
+
+}
+
 function displayCart(){
+
+updateCartCount();
 
 let container=document.getElementById("cartItems");
 
@@ -2382,6 +2400,27 @@ body {
 .menu-bas span {
   font-size: 21px;
 }
+
+.icone-panier {
+  position: relative;
+  display: inline-block;
+}
+
+.cart-count {
+  position: absolute;
+  top: -10px;
+  right: -12px;
+  background: #F28C28;
+  color: white;
+  font-size: 12px !important;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
 </style>
 
 <div class="menu-bas">
@@ -2393,7 +2432,11 @@ body {
     <span>🛍️</span>Boutique
   </a>
   <a href="#panier">
-    <span>🛒</span>Panier
+  <span class="icone-panier">
+    🛒
+    <span id="cartCount" class="cart-count">0</span>
+  </span>
+  Panier
   </a>
   <a href="#services">
     <span>🏢</span>Services
